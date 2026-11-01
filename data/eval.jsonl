@@ -1,0 +1,6 @@
+{"question": "What is the refund window?", "supporting_docs": ["refunds"], "expected_answer": "Customers can request a refund within 30 days of purchase."}
+{"question": "How long does express shipping take?", "supporting_docs": ["shipping"], "expected_answer": "Express shipping is delivered within 1 to 2 business days."}
+{"question": "How do I reset my password?", "supporting_docs": ["accounts"], "expected_answer": "Use the Forgot Password link on the sign-in page."}
+{"question": "How much does the Pro plan cost?", "supporting_docs": ["plans"], "expected_answer": "The Pro plan costs 20 dollars per month."}
+{"question": "When is support available?", "supporting_docs": ["support"], "expected_answer": "Support is available Monday through Friday, 9am to 6pm."}
+{"question": "What formats can I export data in?", "supporting_docs": ["data"], "expected_answer": "Exported data is provided as CSV or JSON."}
