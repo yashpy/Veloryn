@@ -9,3 +9,4 @@ venv/
 *.duckdb
 baseline.json
 .DS_Store
+.env

@@ -1,0 +1,8 @@
+{
+  "retrieval_hit_rate": 1.0,
+  "faithfulness": 1.0,
+  "answer_relevance": 0.95,
+  "n": 20,
+  "k": 1,
+  "rerank": true
+}

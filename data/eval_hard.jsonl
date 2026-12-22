@@ -1,0 +1,20 @@
+{"question": "How many days do I have to request a refund?", "supporting_docs": ["refund_window"], "expected_answer": "Customers can request a refund within 30 days of purchase."}
+{"question": "When will my refund money arrive?", "supporting_docs": ["refund_timing"], "expected_answer": "The money arrives in 5 to 7 business days."}
+{"question": "Do I get a refund if I cancel an annual plan?", "supporting_docs": ["refund_annual"], "expected_answer": "Annual plans cancelled mid-term receive a prorated refund for the unused months."}
+{"question": "Is standard shipping free?", "supporting_docs": ["ship_standard"], "expected_answer": "Standard shipping takes 3 to 5 business days and is free on orders over 50 dollars."}
+{"question": "How fast is express shipping?", "supporting_docs": ["ship_express"], "expected_answer": "Express shipping is delivered within 1 to 2 business days for an additional fee."}
+{"question": "Who pays customs duties on international orders?", "supporting_docs": ["ship_intl"], "expected_answer": "Customs duties are paid by the recipient on delivery."}
+{"question": "My package was lost, what now?", "supporting_docs": ["ship_lost"], "expected_answer": "If a package is lost, report it within 14 days and we send a replacement at no charge."}
+{"question": "How long is the password reset email valid?", "supporting_docs": ["pw_reset"], "expected_answer": "The reset email is valid for 60 minutes."}
+{"question": "Where do I find backup codes for two-factor?", "supporting_docs": ["two_factor"], "expected_answer": "Backup codes are shown once during setup."}
+{"question": "What happens to projects when I delete my account?", "supporting_docs": ["account_delete"], "expected_answer": "Deleting an account removes all projects permanently after a 14 day grace period."}
+{"question": "What does the Pro plan cost per month?", "supporting_docs": ["plan_pro"], "expected_answer": "The Pro plan costs 20 dollars per month and includes unlimited projects."}
+{"question": "How many projects can I have on the Free plan?", "supporting_docs": ["plan_free"], "expected_answer": "The Free plan is limited to three active projects and one user."}
+{"question": "What is the minimum number of users on the Team plan?", "supporting_docs": ["plan_team"], "expected_answer": "The Team plan costs 15 dollars per user per month with a minimum of five users."}
+{"question": "What days is support available?", "supporting_docs": ["support_hours"], "expected_answer": "Support is available Monday through Friday, 9am to 6pm."}
+{"question": "How quickly does priority support respond?", "supporting_docs": ["support_priority"], "expected_answer": "Priority support is included with the Pro plan and responds within four hours."}
+{"question": "Can I export data as JSON?", "supporting_docs": ["export_format"], "expected_answer": "Exported data is provided as CSV or JSON."}
+{"question": "When does the link for a large export expire?", "supporting_docs": ["export_large"], "expected_answer": "Exports larger than 1 gigabyte are delivered as a downloadable archive link that expires after 7 days."}
+{"question": "How many API requests per minute are allowed?", "supporting_docs": ["api_limits"], "expected_answer": "The API allows 100 requests per minute per key."}
+{"question": "What status is returned when I exceed the request limit?", "supporting_docs": ["api_limits"], "expected_answer": "Requests over the limit return status 429."}
+{"question": "How many users does the Free plan allow?", "supporting_docs": ["plan_free"], "expected_answer": "The Free plan is limited to three active projects and one user."}

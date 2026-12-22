@@ -1,0 +1,23 @@
+{
+  "table": "kb",
+  "row_count": 6,
+  "max_timestamp": null,
+  "columns": {
+    "doc_id": {
+      "name": "doc_id",
+      "type": "VARCHAR",
+      "null_fraction": 0.0,
+      "distinct_fraction": 1.0,
+      "min": "accounts",
+      "max": "support"
+    },
+    "text": {
+      "name": "text",
+      "type": "VARCHAR",
+      "null_fraction": 0.0,
+      "distinct_fraction": 1.0,
+      "min": "Customers can request a refund within 30 days of purchase. Refunds are processed to the original payment method within 5 to 7 business days.",
+      "max": "To reset your password, use the Forgot Password link on the sign-in page. A reset email is valid for 60 minutes."
+    }
+  }
+}
