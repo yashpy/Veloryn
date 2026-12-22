@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "veloryn"
-version = "0.1.0"
-description = "A data-reliability platform that catches schema drift and data-quality regressions in CI."
+version = "0.2.0"
+description = "A reliability gate for data and the AI built on it: data-quality checks plus a grounded RAG chatbot with eval gating."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -14,9 +14,10 @@ dependencies = ["duckdb>=0.9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+providers = ["requests>=2.28"]
 
 [project.scripts]
 veloryn = "veloryn.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["veloryn*"]
+include = ["veloryn", "veloryn.*", "velorynai", "velorynai.*"]
