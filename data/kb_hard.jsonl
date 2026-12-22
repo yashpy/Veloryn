@@ -1,0 +1,18 @@
+{"doc_id": "refund_window", "text": "Customers can request a refund within 30 days of purchase. Requests after that are reviewed case by case."}
+{"doc_id": "refund_timing", "text": "Approved refunds are returned to the original payment method. The money arrives in 5 to 7 business days."}
+{"doc_id": "refund_annual", "text": "Annual plans cancelled mid-term receive a prorated refund for the unused months."}
+{"doc_id": "ship_standard", "text": "Standard shipping takes 3 to 5 business days and is free on orders over 50 dollars."}
+{"doc_id": "ship_express", "text": "Express shipping is delivered within 1 to 2 business days for an additional fee."}
+{"doc_id": "ship_intl", "text": "International orders ship to 40 countries. Customs duties are paid by the recipient on delivery."}
+{"doc_id": "ship_lost", "text": "If a package is lost, report it within 14 days and we send a replacement at no charge."}
+{"doc_id": "pw_reset", "text": "To reset a password, use the Forgot Password link on the sign-in page. The reset email is valid for 60 minutes."}
+{"doc_id": "two_factor", "text": "Two-factor authentication is enabled under Security settings. Backup codes are shown once during setup."}
+{"doc_id": "account_delete", "text": "Deleting an account removes all projects permanently after a 14 day grace period."}
+{"doc_id": "plan_pro", "text": "The Pro plan costs 20 dollars per month and includes unlimited projects."}
+{"doc_id": "plan_free", "text": "The Free plan is limited to three active projects and one user."}
+{"doc_id": "plan_team", "text": "The Team plan costs 15 dollars per user per month with a minimum of five users."}
+{"doc_id": "support_hours", "text": "Support is available Monday through Friday, 9am to 6pm."}
+{"doc_id": "support_priority", "text": "Priority support is included with the Pro plan and responds within four hours."}
+{"doc_id": "export_format", "text": "Exported data is provided as CSV or JSON."}
+{"doc_id": "export_large", "text": "Exports larger than 1 gigabyte are delivered as a downloadable archive link that expires after 7 days."}
+{"doc_id": "api_limits", "text": "The API allows 100 requests per minute per key. Requests over the limit return status 429."}

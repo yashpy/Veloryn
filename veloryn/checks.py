@@ -85,7 +85,7 @@ def check_uniqueness(cur: TableProfile, key: str) -> List[Finding]:
     col = cur.columns.get(key)
     if col is None:
         return [Finding("uniqueness", Severity.FAIL, key, "key column not found")]
-    if col.distinct_fraction < 0.999:
+    if col.distinct_fraction < 1.0:
         return [Finding(
             "uniqueness", Severity.FAIL, key,
             f"not unique: distinct fraction {col.distinct_fraction:.3f}",

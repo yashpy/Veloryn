@@ -1,13 +1,14 @@
-"""The RAG pipeline: retrieve -> build grounded prompt -> answer -> confidence gate -> cite."""
+"""The RAG pipeline: retrieve -> rerank -> build grounded prompt -> answer -> confidence gate -> cite."""
 
 from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from .providers import LLMProvider, get_provider
-from .retriever import Retriever
+from .reranker import LexicalReranker, Reranker
+from .retriever import Retrieved, Retriever
 
 SYSTEM_PROMPT = (
     "You are a support assistant. Answer the QUESTION using ONLY the CONTEXT. "
@@ -31,20 +32,32 @@ class Chatbot:
         provider: Optional[LLMProvider] = None,
         k: int = 3,
         min_confidence: float = 0.15,
+        reranker: Optional[Reranker] = None,
+        rerank: bool = True,
     ):
         self.retriever = retriever
         self.provider = provider or get_provider()
         self.k = k
         self.min_confidence = min_confidence
+        self.reranker = (reranker or LexicalReranker()) if rerank else None
 
     def _build_prompt(self, question: str, contexts: List[str]) -> str:
         ctx = "\n".join(f"- {c}" for c in contexts)
         return f"CONTEXT:\n{ctx}\n\nQUESTION:\n{question}"
 
+    def retrieve(self, question: str) -> Tuple[List[Retrieved], float]:
+        """Return the top-k docs and the confidence (best first-stage retrieval score)."""
+        if self.reranker is None:
+            hits = self.retriever.search(question, k=self.k)
+            return hits, (hits[0].score if hits else 0.0)
+        # Rerank a wider pool than k, so a doc the retriever placed low can still make the cut.
+        pool = self.retriever.search(question, k=max(self.k * 4, 10))
+        confidence = pool[0].score if pool else 0.0
+        return self.reranker.rerank(question, pool)[: self.k], confidence
+
     def ask(self, question: str) -> Answer:
-        hits = self.retriever.search(question, k=self.k)
-        # Confidence = top retrieval score; below threshold -> escalate instead of guessing.
-        confidence = hits[0].score if hits else 0.0
+        hits, confidence = self.retrieve(question)
+        # Below the confidence threshold -> escalate instead of guessing.
         if not hits or confidence < self.min_confidence:
             return Answer(
                 text="I'm not confident I can answer that from the knowledge base; routing to a human.",

@@ -3,7 +3,7 @@ name: ci
 on: [push, pull_request]
 
 jobs:
-  test-and-demo:
+  test-and-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,5 +13,9 @@ jobs:
       - run: pip install -e ".[dev]"
       - name: Unit tests
         run: pytest -q
-      - name: End-to-end demo (healthy pass + regression block)
+      - name: Data demo (healthy pass + regression block)
         run: python -m examples.demo
+      - name: Knowledge-base gate
+        run: veloryn kb-check --kb data/kb.jsonl --baseline data/baselines/kb.json
+      - name: RAG eval gate (offline provider)
+        run: veloryn eval --kb data/kb_hard.jsonl --eval data/eval_hard.jsonl --k 1 --baseline data/baselines/eval_hard.json

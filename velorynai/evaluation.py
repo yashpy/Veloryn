@@ -32,6 +32,8 @@ class EvalResult:
     faithfulness: float
     answer_relevance: float
     n: int
+    k: int = 3
+    rerank: bool = True
 
     def render(self) -> str:
         return (
@@ -58,9 +60,9 @@ def answer_relevance(answer: str, expected: str) -> float:
     return len(a & e) / len(e)
 
 
-def evaluate(kb_path: str, eval_path: str, k: int = 3) -> EvalResult:
+def evaluate(kb_path: str, eval_path: str, k: int = 3, rerank: bool = True) -> EvalResult:
     retriever = Retriever.from_jsonl(kb_path)
-    bot = Chatbot(retriever, k=k)
+    bot = Chatbot(retriever, k=k, rerank=rerank)
 
     hits, faith, rel, n = 0.0, 0.0, 0.0, 0
     with open(eval_path) as fh:
@@ -70,7 +72,7 @@ def evaluate(kb_path: str, eval_path: str, k: int = 3) -> EvalResult:
                 continue
             case = json.loads(line)
             n += 1
-            retrieved = retriever.search(case["question"], k=k)
+            retrieved, _ = bot.retrieve(case["question"])
             retrieved_ids = {r.doc.doc_id for r in retrieved}
             expected_ids = set(case.get("supporting_docs", []))
 
@@ -83,7 +85,16 @@ def evaluate(kb_path: str, eval_path: str, k: int = 3) -> EvalResult:
             rel += answer_relevance(ans.text, case.get("expected_answer", ""))
 
     denom = max(n, 1)
-    return EvalResult(hits / denom, faith / denom, rel / denom, n)
+    return EvalResult(hits / denom, faith / denom, rel / denom, n, k, rerank)
+
+
+def compare(kb_path: str, eval_path: str, k: int = 3) -> str:
+    """Ablation table: the same eval set with the reranker off and on."""
+    off, on = (evaluate(kb_path, eval_path, k, rerank=r) for r in (False, True))
+    lines = [f"n={on.n} k={k}", f"{'metric':<20}{'no rerank':>10}{'rerank':>10}"]
+    for m in ("retrieval_hit_rate", "faithfulness", "answer_relevance"):
+        lines.append(f"{m:<20}{getattr(off, m):>10.2f}{getattr(on, m):>10.2f}")
+    return "\n".join(lines)
 
 
 def main(argv=None) -> int:
@@ -91,7 +102,11 @@ def main(argv=None) -> int:
     p.add_argument("--kb", required=True)
     p.add_argument("--eval", required=True)
     p.add_argument("--k", type=int, default=3)
+    p.add_argument("--compare", action="store_true", help="score with the reranker off and on")
     args = p.parse_args(argv)
+    if args.compare:
+        print(compare(args.kb, args.eval, args.k))
+        return 0
     print(evaluate(args.kb, args.eval, args.k).render())
     return 0
 
